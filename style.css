@@ -1,0 +1,147 @@
+:root {
+    --primary-color: #007bff;
+    --background-color: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Geral --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- Header e Controles (Filtro e Botão) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.controls {
+    display: flex;
+    gap: 15px; /* Espaço entre o filtro e o botão */
+    align-items: center;
+}
+
+h1 {
+    font-size: 2.2em;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+#add-btn {
+    background-color: #28a745; /* Cor para Adicionar */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: var(--shadow-light);
+}
+
+#add-btn:hover {
+    background-color: #1e7e34;
+    transform: translateY(-2px);
+}
+
+#category-filter {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    background-color: white;
+    cursor: pointer;
+}
+
+/* --- Notas (Grid) --- */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.note-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    transition: box-shadow 0.3s, transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.note-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-5px); 
+}
+
+/* Seletor de Categoria na Nota */
+.category-select {
+    padding: 5px 10px;
+    margin: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--primary-color);
+    width: calc(100% - 20px);
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Área de Texto */
+.note-textarea {
+    width: 100%;
+    min-height: 180px; /* Reduzido para dar espaço ao seletor */
+    padding: 15px;
+    padding-top: 0; /* Ajusta o padding */
+    border: none;
+    border-radius: 12px;
+    font-size: 1em;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+    background-color: transparent;
+    box-sizing: border-box;
+    color: var(--text-color);
+}
+
+/* Botão de Excluir */
+.delete-btn {
+    position: absolute;
+    top: 10px; /* Ajusta a posição */
+    right: 10px;
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    font-size: 1.2em;
+    padding: 5px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+    font-weight: bold;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    color: #cc0000;
+}
